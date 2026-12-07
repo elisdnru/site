@@ -31,7 +31,7 @@ final class FileController extends AdminController
     public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
-            [
+            'verbs' => [
                 'class' => VerbFilter::class,
                 'actions' => [
                     'process' => ['post'],

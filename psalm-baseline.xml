@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="6.16.1@f1f5de594dc76faf8784e02d3dc4716c91c6f6ac">
+<files psalm-version="6.21.4@72023213487628df0bc5b2e02d68cbac614b7ef5">
   <file src="src/components/AdminController.php">
     <MissingTemplateParam>
       <code><![CDATA[AdminController]]></code>
@@ -85,6 +85,16 @@
       <code><![CDATA[Attribute::intOrNull($temp, $this->parentAttribute)]]></code>
       <code><![CDATA[Attribute::intOrNull($temp, $this->parentAttribute)]]></code>
     </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/components/category/models/TreeCategory.php">
+    <MixedReturnTypeCoercion>
+      <code><![CDATA[array]]></code>
+      <code><![CDATA[array_replace(parent::behaviors(), [
+            'CategoryBehavior' => [
+                'class' => CategoryTreeBehavior::class,
+            ],
+        ])]]></code>
+    </MixedReturnTypeCoercion>
   </file>
   <file src="src/components/feature/FeaturesNegotiator.php">
     <MixedArgument>
@@ -192,6 +202,20 @@
     </UnusedParam>
   </file>
   <file src="src/modules/blog/controllers/admin/CategoryController.php">
+    <MixedReturnTypeCoercion>
+      <code><![CDATA[array]]></code>
+      <code><![CDATA[array_merge(parent::behaviors(), [
+            'category-access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    [
+                        'allow' => true,
+                        'roles' => [Access::FULL],
+                    ],
+                ],
+            ],
+        ])]]></code>
+    </MixedReturnTypeCoercion>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$count]]></code>
     </RiskyTruthyFalsyComparison>
@@ -266,6 +290,18 @@
     </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/modules/comment/components/CommentAdminController.php">
+    <MixedReturnTypeCoercion>
+      <code><![CDATA[array]]></code>
+      <code><![CDATA[array_merge(parent::behaviors(), [
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'moder' => ['post'],
+                    'moderAll' => ['post'],
+                ],
+            ],
+        ])]]></code>
+    </MixedReturnTypeCoercion>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$model->parent_id]]></code>
       <code><![CDATA[$request->getReferrer()]]></code>
@@ -288,6 +324,18 @@
     <MissingTemplateParam>
       <code><![CDATA[AjaxController]]></code>
     </MissingTemplateParam>
+    <MixedReturnTypeCoercion>
+      <code><![CDATA[array]]></code>
+      <code><![CDATA[array_merge(parent::behaviors(), [
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'hide' => ['post'],
+                    'like' => ['post'],
+                ],
+            ],
+        ])]]></code>
+    </MixedReturnTypeCoercion>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[!$user->id]]></code>
       <code><![CDATA[!$user->id]]></code>
@@ -368,6 +416,20 @@
     <MissingTemplateParam>
       <code><![CDATA[DefaultController]]></code>
     </MissingTemplateParam>
+  </file>
+  <file src="src/modules/file/controllers/admin/FileController.php">
+    <MixedReturnTypeCoercion>
+      <code><![CDATA[array]]></code>
+      <code><![CDATA[array_merge(parent::behaviors(), [
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'process' => ['post'],
+                    'delete' => ['post'],
+                ],
+            ],
+        ])]]></code>
+    </MixedReturnTypeCoercion>
   </file>
   <file src="src/modules/file/views/admin/file/index.php">
     <RiskyTruthyFalsyComparison>
@@ -459,6 +521,20 @@
     </UnusedParam>
   </file>
   <file src="src/modules/portfolio/controllers/admin/CategoryController.php">
+    <MixedReturnTypeCoercion>
+      <code><![CDATA[array]]></code>
+      <code><![CDATA[array_merge(parent::behaviors(), [
+            'category-access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    [
+                        'allow' => true,
+                        'roles' => [Access::FULL],
+                    ],
+                ],
+            ],
+        ])]]></code>
+    </MixedReturnTypeCoercion>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$count]]></code>
     </RiskyTruthyFalsyComparison>

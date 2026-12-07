@@ -26,7 +26,7 @@ abstract class CommentAdminController extends AdminController
     public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
-            [
+            'verbs' => [
                 'class' => VerbFilter::class,
                 'actions' => [
                     'moder' => ['post'],

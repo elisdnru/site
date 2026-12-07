@@ -25,7 +25,7 @@ final class AjaxController extends Controller
     public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
-            [
+            'verbs' => [
                 'class' => VerbFilter::class,
                 'actions' => [
                     'hide' => ['post'],
