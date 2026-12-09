@@ -5,8 +5,6 @@ on:
         branches:
             - master
     workflow_dispatch:
-        branches:
-            - master
 
 env:
     REGISTRY_HOST: ghcr.io
@@ -111,6 +109,7 @@ jobs:
     deploy:
         runs-on: ubuntu-slim
         needs: build
+        if: ${{ github.ref == 'refs/heads/master' }}
         permissions:
             contents: read
 
@@ -125,7 +124,7 @@ jobs:
             -   name: Install Kubectl
                 uses: azure/setup-kubectl@v5
                 with:
-                    version: 'v1.35.3'
+                    version: 'v1.37.3'
 
             -   name: Kube Config
                 run: |
@@ -167,6 +166,7 @@ jobs:
     clean:
         runs-on: ubuntu-slim
         needs: deploy
+        if: ${{ github.ref == 'refs/heads/master' }}
 
         steps:
             -   uses: quartx-analytics/ghcr-cleaner@v1
